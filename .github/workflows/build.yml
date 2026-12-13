@@ -9,8 +9,17 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - run: sh gradlew build
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '9.8.2'
+      - name: Build
+        run: |
+          find . -type f -not -path './.git/*'
+          file=$(find . -name build.gradle -print -quit)
+          if [ -z "$file" ]; then echo "error: build.gradle is missing. Upload the unzipped files, not the zip."; exit 1; fi
+          cd "$(dirname "$file")"
+          gradle build
       - uses: actions/upload-artifact@v7
         with:
           name: uubots-jar
-          path: build/libs/*.jar
+          path: '**/build/libs/*.jar'
