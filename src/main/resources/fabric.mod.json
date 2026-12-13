@@ -1,0 +1,4 @@
+{"schemaVersion":1,"id":"uubots","version":"${version}","name":"UU Bots","description":"AI PvP bots with personalities, chat, memory and an economy.","environment":"*",
+"entrypoints":{"main":["com.uubots.UUBots"],"client":["com.uubots.client.UUBotsClient"]},
+"mixins":["uubots.mixins.json"],
+"depends":{"fabricloader":">=0.16","minecraft":"~1.21.1","java":">=21","fabric-api":"*"}}
